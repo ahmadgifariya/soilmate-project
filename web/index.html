@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>SoilMate Dashboard</title>
+
+  <link rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+  <h1>🌱 SoilMate Dashboard</h1>
+
+  <!-- ======================
+       CONFIG SECTION
+  ======================= -->
+
+  <div class="config-card">
+
+    <h2>⚙️ Konfigurasi Koneksi</h2>
+
+    <div class="config-form">
+
+      <label for="esp32Ip">ESP32 IP</label>
+      <input
+        type="text"
+        id="esp32Ip"
+        placeholder="Contoh: 192.168.1.20">
+
+      <label for="cameraUrl">Camera URL</label>
+      <input
+        type="text"
+        id="cameraUrl"
+        placeholder="Contoh: http://192.168.1.15:8080">
+
+      <button onclick="saveConfig()">
+        Simpan Config
+      </button>
+
+    </div>
+
+    <p id="configStatus" class="config-status">
+      Config belum disimpan
+    </p>
+
+  </div>
+
+  <!-- ======================
+       SENSOR CARDS
+  ======================= -->
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Suhu</h2>
+      <p id="suhu">--</p>
+    </div>
+
+    <div class="card">
+      <h2>Humidity</h2>
+      <p id="humidity">--</p>
+    </div>
+
+    <div class="card">
+      <h2>Soil Moisture</h2>
+      <p id="soil">--</p>
+    </div>
+
+    <div class="card">
+      <h2>pH Sensor</h2>
+      <p id="ph">--</p>
+    </div>
+
+    <div class="card">
+      <h2>Motion</h2>
+
+      <p id="motion"
+         class="motion aman">
+        AMAN
+      </p>
+    </div>
+
+  </div>
+
+  <!-- ======================
+       CAMERA SECTION
+  ======================= -->
+
+  <div class="camera-card">
+
+    <h2>📷 Live Camera</h2>
+
+    <iframe
+      id="cameraFrame"
+      src=""
+      width="900"
+      height="500">
+    </iframe>
+
+    <br>
+
+    <a id="cameraLink"
+       href="#"
+       target="_blank">
+      Buka Kamera Langsung
+    </a>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
